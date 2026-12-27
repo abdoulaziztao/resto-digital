@@ -1,0 +1,88 @@
+:root {
+  --radius: 0.75rem;
+  --background: #f4f6f1;
+  --foreground: #0e2a21;
+  --card: #ffffff;
+  --card-foreground: #0e2a21;
+  --popover: #ffffff;
+  --popover-foreground: #0e2a21;
+  --primary: #1f5b45;
+  --primary-foreground: #ffffff;
+  --secondary: #e8ede6;
+  --secondary-foreground: #0e2a21;
+  --muted: #e8ede6;
+  --muted-foreground: #55645c;
+  --accent: #e1eadf;
+  --accent-foreground: #0e2a21;
+  --destructive: #c8402a;
+  --border: #d9ded6;
+  --input: #cdd5ca;
+  --ring: #1f5b45;
+  --chart-1: #1f5b45;
+  --chart-2: #f4b731;
+  --chart-3: #c8402a;
+  --chart-4: #55645c;
+  --chart-5: #8fb59f;
+}
+
+.dark {
+  --background: #0a1914;
+  --foreground: #eef3ee;
+  --card: #112720;
+  --card-foreground: #eef3ee;
+  --popover: #143028;
+  --popover-foreground: #eef3ee;
+  --primary: #54b48a;
+  --primary-foreground: #06140f;
+  --secondary: #1a362c;
+  --secondary-foreground: #eef3ee;
+  --muted: #1a362c;
+  --muted-foreground: #9fb3a8;
+  --accent: #1f4033;
+  --accent-foreground: #eef3ee;
+  --destructive: #ef6a52;
+  --border: rgb(255 255 255 / 12%);
+  --input: rgb(255 255 255 / 16%);
+  --ring: #54b48a;
+  --chart-1: #54b48a;
+  --chart-2: #f4b731;
+  --chart-3: #ef6a52;
+  --chart-4: #9fb3a8;
+  --chart-5: #8fb59f;
+}
+
+@theme inline {
+  --font-inter: 'Inter', 'sans-serif';
+  --font-manrope: 'Manrope', 'sans-serif';
+  --font-display: 'Bricolage Grotesque', 'Manrope', 'sans-serif';
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-brand-ink: #0e2a21;
+  --color-brand-saffron: #f4b731;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+}

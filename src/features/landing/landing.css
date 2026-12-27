@@ -1,0 +1,42 @@
+/* Palette de la vitrine : vert profond, safran pour les actions, craie pour le fond. */
+.landing {
+  --ink: #0e2a21;
+  --leaf: #1f5b45;
+  --saffron: #f4b731;
+  --chalk: #f6f7f2;
+  --ash: #44514b;
+  --rule: #d9ded6;
+  --laterite: #c8402a;
+
+  /* Les composants de l'application (formulaires, boutons) prennent les couleurs de la vitrine,
+     quel que soit le thème choisi dans le tableau de bord. */
+  --background: var(--chalk);
+  --foreground: var(--ink);
+  --card: #fff;
+  --card-foreground: var(--ink);
+  --muted-foreground: var(--ash);
+  --primary: var(--leaf);
+  --primary-foreground: #fff;
+  --border: var(--rule);
+  --input: var(--rule);
+  --ring: var(--leaf);
+
+  background: var(--chalk);
+  color: var(--ink);
+  font-family: 'Manrope', sans-serif;
+}
+
+.landing a:focus-visible,
+.landing button:focus-visible,
+.landing summary:focus-visible {
+  outline: 2px solid var(--leaf);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.landing details > summary {
+  list-style: none;
+}
+.landing details > summary::-webkit-details-marker {
+  display: none;
+}

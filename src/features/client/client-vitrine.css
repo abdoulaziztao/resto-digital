@@ -1,0 +1,88 @@
+/* Dans la couche « base » pour que les classes Tailwind (text-white, bg-…) restent prioritaires. */
+@layer base {
+  .client-vitrine {
+    --background: #f6f7f2;
+    --foreground: #0e2a21;
+    --card: #fffefa;
+    --card-foreground: #0e2a21;
+    --popover: #fffefa;
+    --popover-foreground: #0e2a21;
+    --primary: #1f5b45;
+    --primary-foreground: #fffefa;
+    --secondary: #e9eee7;
+    --secondary-foreground: #0e2a21;
+    --muted: #eeefe9;
+    --muted-foreground: #66746b;
+    --accent: #f4b731;
+    --accent-foreground: #0e2a21;
+    --border: #e2e5dc;
+    --input: #d7ddd4;
+    --ring: #1f5b45;
+
+    color-scheme: light;
+    color: var(--foreground);
+    font-family: 'Manrope', sans-serif;
+  }
+
+  .client-vitrine a:focus-visible,
+  .client-vitrine button:focus-visible,
+  .client-vitrine input:focus-visible {
+    outline: 3px solid #d59b16;
+    outline-offset: 3px;
+  }
+}
+
+/* Le compteur du panier « saute » quand on ajoute un plat */
+@keyframes pop {
+  0% {
+    transform: scale(0.6);
+  }
+  60% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* La cloche de « commande prête » balance doucement */
+@keyframes ring {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  20% {
+    transform: rotate(14deg);
+  }
+  40% {
+    transform: rotate(-12deg);
+  }
+  60% {
+    transform: rotate(8deg);
+  }
+  80% {
+    transform: rotate(-4deg);
+  }
+}
+
+/* Ticket de caisse : ligne pointillée avec deux encoches sur les bords */
+.ticket-cut {
+  position: relative;
+  border-top: 2px dashed var(--border);
+}
+.ticket-cut::before,
+.ticket-cut::after {
+  content: '';
+  position: absolute;
+  top: -11px;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: var(--background);
+}
+.ticket-cut::before {
+  left: -10px;
+}
+.ticket-cut::after {
+  right: -10px;
+}
