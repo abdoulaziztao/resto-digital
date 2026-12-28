@@ -25,6 +25,8 @@ export function StatsPage() {
   const [period, setPeriod] = useState<StatsPeriod>('day')
   const query = useStats(period)
   const stats = query.data
+  // Aucune vente sur la période : « −100 % » n'apprendrait rien et serait alarmant
+  const hasSales = (stats?.totals.orders ?? 0) > 0
   const versus = PERIODS.find((item) => item.value === period)!.versus
 
   return (
@@ -53,19 +55,19 @@ export function StatsPage() {
               <StatCard
                 label="Chiffre d'affaires"
                 value={stats && formatXof(stats.totals.revenue)}
-                trend={stats?.trend.revenue}
+                trend={hasSales ? stats?.trend.revenue : null}
                 versus={versus}
               />
               <StatCard
                 label='Commandes'
                 value={stats?.totals.orders}
-                trend={stats?.trend.orders}
+                trend={hasSales ? stats?.trend.orders : null}
                 versus={versus}
               />
               <StatCard
                 label='Panier moyen'
                 value={stats && formatXof(stats.totals.averageBasket)}
-                trend={stats?.trend.averageBasket}
+                trend={hasSales ? stats?.trend.averageBasket : null}
                 versus={versus}
               />
               <StatCard label='Annulées' value={stats?.totals.cancelled} />

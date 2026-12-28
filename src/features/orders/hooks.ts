@@ -12,6 +12,7 @@ import {
 } from './api'
 import { activeOrdersKey, orderHistoryKey, upsertOrder } from './cache'
 import { orderPlace } from './domain'
+import { todayKey } from './history-date'
 import { orderSchema, type Order, type OrderStatus } from './schemas'
 
 /** Délai de rechargement de secours : au pire, une commande apparaît avec ce retard. */
@@ -35,6 +36,8 @@ export function useOrderHistory(day: string) {
     queryKey: orderHistoryKey(day),
     queryFn: () => fetchOrderHistory(day),
     refetchOnMount: 'always',
+    // Seul le jour courant bouge encore : les jours passés sont figés
+    refetchInterval: day === todayKey() ? 30_000 : false,
   })
 }
 
